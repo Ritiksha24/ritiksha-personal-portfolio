@@ -14,7 +14,6 @@ import {
   Braces,
   Lightbulb,
   GraduationCap,
-  ExternalLink,
   Moon,
   Sun,
   Users,
@@ -22,8 +21,9 @@ import {
   Gift
 } from "lucide-react";
 
-/* Fix for JSX apostrophe lint errors */
- /* eslint-disable react/no-unescaped-entities */
+const EMAIL = "hey.ritikshaaa@gmail.com";
+const GITHUB = "https://github.com/Ritiksha24";
+const LINKEDIN = "https://www.linkedin.com/in/ritiksha-r-7461b2396/";
 
 const projects = [
   {
@@ -31,41 +31,40 @@ const projects = [
     title: "SkillSwap",
     type: "Campus community platform",
     description:
-      "A peer-to-peer campus skill exchange concept that helps students connect, share what they know, and learn from one another.",
+      "A peer-to-peer campus skill exchange platform concept that helps students connect, share knowledge, and learn from one another.",
     tags: ["React", "JavaScript", "Supabase"],
-    icon: Users,
-    link: ""
+    icon: Users
   },
   {
     number: "02",
     title: "BloodConnect",
     type: "Social impact platform",
     description:
-      "A blood donation platform concept designed to help people find potential donors and share urgent blood requirements.",
+      "A blood donation and emergency donor finder concept designed to help people connect with potential donors and share urgent blood requirements.",
     tags: ["Node.js", "Express", "HTML", "CSS"],
-    icon: HeartPulse,
-    link: ""
+    icon: HeartPulse
   },
   {
     number: "03",
     title: "Referral App",
     type: "Referral and rewards concept",
     description:
-      "A concept for a referral application where users can invite others to a service and keep track of referral activity and rewards.",
+      "A referral application concept where users can invite others to a service and keep track of referral activity and rewards.",
     tags: ["JavaScript", "React", "UI Design"],
-    icon: Gift,
-    link: ""
+    icon: Gift
   }
 ];
 
 const skills = [
   ["C Programming", "Programming"],
+  ["C++", "Programming"],
   ["Java", "Programming"],
   ["Python", "Programming"],
   ["JavaScript", "Programming"],
-  ["HTML & CSS", "Web"],
-  ["React", "Web"],
-  ["Next.js", "Web"],
+  ["HTML & CSS", "Web Development"],
+  ["React", "Web Development"],
+  ["Next.js", "Web Development"],
+  ["SQL", "Database"],
   ["Git & GitHub", "Tools"],
   ["Problem Solving", "Core"],
   ["Team Collaboration", "Core"]
@@ -124,17 +123,15 @@ export default function Home() {
     );
 
     window.location.href =
-      `mailto:YOUR_EMAIL@example.com?subject=${subject}&body=${body}`;
+      `mailto:${EMAIL}?subject=${subject}&body=${body}`;
 
     setNotice(
-      "Your email app should open with the message ready to send. Replace the placeholder email in the code first."
+      "Your email app should open with your message ready to send. Please review it and press Send."
     );
   };
 
   return (
     <main className={light ? "site light" : "site"}>
-
-      {/* HEADER */}
 
       <header className="header">
         <a className="logo" href="#home">
@@ -163,7 +160,7 @@ export default function Home() {
           </button>
 
           <a className="button small" href="#contact">
-            Let's talk <ArrowUpRight size={15} />
+            Let&apos;s talk <ArrowUpRight size={15} />
           </a>
 
           <button
@@ -176,15 +173,13 @@ export default function Home() {
         </div>
       </header>
 
-      {/* HOME */}
-
       <section className="hero section-wrap" id="home">
         <div className="hero-copy">
           <div className="availability">
             <span /> OPEN TO LEARNING & OPPORTUNITIES
           </div>
 
-          <p className="hello">Hello, I'm</p>
+          <p className="hello">Hello, I&apos;m</p>
 
           <h1>
             Ritiksha<span>.</span>
@@ -197,7 +192,7 @@ export default function Home() {
 
           <p className="intro">
             I enjoy turning ideas into useful digital experiences.
-            I’m learning, building projects, and exploring how
+            I&apos;m learning, building projects, and exploring how
             technology can solve everyday problems.
           </p>
 
@@ -212,23 +207,15 @@ export default function Home() {
           </div>
 
           <div className="socials">
-            <a
-              href="https://github.com/Ritiksha24"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={GITHUB} target="_blank" rel="noreferrer">
               <Github size={18} /> GitHub
             </a>
 
-            <a
-              href="https://linkedin.com/"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={LINKEDIN} target="_blank" rel="noreferrer">
               <Linkedin size={18} /> LinkedIn
             </a>
 
-            <a href="mailto:YOUR_EMAIL@example.com">
+            <a href={`mailto:${EMAIL}`}>
               <Mail size={18} /> Email
             </a>
           </div>
@@ -271,8 +258,6 @@ export default function Home() {
         </a>
       </section>
 
-      {/* ABOUT */}
-
       <section className="section-wrap section" id="about">
         <SectionTitle
           eyebrow="01 / ABOUT"
@@ -283,25 +268,23 @@ export default function Home() {
         <div className="about-grid">
           <div className="about-text">
             <p className="large-copy">
-              I’m an engineering student at{" "}
+              I&apos;m an engineering student at{" "}
               <strong>
                 Sahyadri College of Engineering and Management
               </strong>
-              , interested in software development, web technologies,
-              and creative problem-solving.
+              , pursuing Information Science and interested in software
+              development, web technologies, and creative problem-solving.
             </p>
 
             <p>
-              I like exploring new tools, working with others, and
-              turning classroom concepts into practical projects.
-              I’m currently strengthening my programming fundamentals
-              and growing as a developer one project at a time.
+              I&apos;m strengthening my programming foundations in C, C++,
+              Java, and Python while exploring web development and
+              practical technologies.
             </p>
 
             <p>
-              Outside coursework, I enjoy discovering ideas,
-              collaborating on projects, and learning through
-              hands-on experimentation.
+              I enjoy discovering new ideas, collaborating on projects,
+              and learning through hands-on experimentation.
             </p>
 
             <a className="inline-link" href="#contact">
@@ -331,12 +314,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SKILLS */}
-
       <section className="section-wrap section" id="skills">
         <SectionTitle
           eyebrow="02 / TOOLKIT"
-          title="Skills I'm developing."
+          title="Skills I&apos;m developing."
           text="A growing toolkit across programming, web development, and collaboration."
         />
 
@@ -353,18 +334,16 @@ export default function Home() {
         </div>
 
         <p className="note">
-          Skill levels are intentionally not rated. Add or remove
-          technologies to reflect what you can confidently use.
+          My skills are continuously developing through coursework,
+          practice, and project work.
         </p>
       </section>
-
-      {/* PROJECTS */}
 
       <section className="section-wrap section" id="projects">
         <SectionTitle
           eyebrow="03 / SELECTED WORK"
           title="Projects & experiments."
-          text="A few projects and concepts I've explored through learning and collaboration."
+          text="A few projects and concepts I&apos;ve explored through learning and collaboration."
         />
 
         <div className="projects-grid">
@@ -390,26 +369,15 @@ export default function Home() {
 
                 <div className="project-foot">
                   <span>CASE STUDY</span>
-
-                  {project.link ? (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      View project <ExternalLink size={15} />
-                    </a>
-                  ) : (
-                    <span className="coming">Add project link</span>
-                  )}
+                  <span className="coming">
+                    Project details available on request
+                  </span>
                 </div>
               </article>
             );
           })}
         </div>
       </section>
-
-      {/* EXPERIENCE */}
 
       <section className="section-wrap section" id="experience">
         <SectionTitle
@@ -425,9 +393,8 @@ export default function Home() {
               <small>PROJECT EXPERIENCE</small>
               <h3>Collaborative college projects</h3>
               <p>
-                Worked on student-focused project ideas involving
-                planning, problem-solving, and building software
-                features with a team.
+                Exploring student-focused project ideas involving planning,
+                problem-solving, and building software features with a team.
               </p>
             </div>
           </div>
@@ -436,10 +403,11 @@ export default function Home() {
             <span className="timeline-mark" />
             <div>
               <small>HACKATHON & TEAMWORK</small>
-              <h3>Hackathon participation</h3>
+              <h3>Hackbour 4.0</h3>
               <p>
-                Explored rapid ideation, teamwork, and presenting
-                a solution under time constraints.
+                Participated in Hackbour 4.0, gaining experience in
+                collaboration, rapid ideation, and working on ideas
+                under time constraints.
               </p>
             </div>
           </div>
@@ -459,8 +427,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* EDUCATION */}
-
       <section className="section-wrap section" id="education">
         <SectionTitle
           eyebrow="05 / EDUCATION"
@@ -472,16 +438,11 @@ export default function Home() {
             <GraduationCap />
             <span>UNDERGRADUATE</span>
             <h3>Bachelor of Engineering</h3>
-            <p>Sahyadri College of Engineering and Management</p>
-            <small>Currently pursuing</small>
-          </article>
-
-          <article className="education-card">
-            <GraduationCap />
-            <span>PRE-UNIVERSITY</span>
-            <h3>Pre-University Course (PUC)</h3>
-            <p>Pre-University education</p>
-            <small>Add institution and completion year</small>
+            <p>
+              Information Science · Sahyadri College of Engineering
+              and Management
+            </p>
+            <small>2025–2029 · Currently pursuing</small>
           </article>
 
           <article className="education-card">
@@ -494,13 +455,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ACHIEVEMENTS */}
-
       <section className="section-wrap section" id="achievements">
         <SectionTitle
           eyebrow="06 / MILESTONES"
           title="Achievements & learning."
-          text="A space for verified milestones, certificates, and recognitions."
+          text="Milestones from my journey as a learner and aspiring developer."
         />
 
         <div className="achievement-box">
@@ -509,21 +468,19 @@ export default function Home() {
           </div>
 
           <div>
-            <h3>Growing through hands-on learning</h3>
+            <h3>Hackbour 4.0 participant</h3>
             <p>
-              Project work, collaborative activities, and continuous
-              technical practice are important parts of my learning
-              journey.
+              Participated in Hackbour 4.0, gaining exposure to
+              collaborative problem-solving, rapid ideation, and
+              building ideas with a team.
             </p>
             <small>
-              Add certificate names, issuing organisations, dates,
-              and awards you have actually received.
+              Continuing to build practical experience through projects,
+              hackathons, and independent technical learning.
             </small>
           </div>
         </div>
       </section>
-
-      {/* CONTACT */}
 
       <section
         className="section-wrap section contact-section"
@@ -531,36 +488,28 @@ export default function Home() {
       >
         <SectionTitle
           eyebrow="07 / CONTACT"
-          title="Let's connect."
+          title="Let&apos;s connect."
           text="Have an idea, opportunity, or project to discuss? Send me a message."
         />
 
         <div className="contact-grid">
           <div className="contact-info">
-            <h3>I'd love to hear from you.</h3>
+            <h3>I&apos;d love to hear from you.</h3>
 
             <p>
-              I'm open to connecting with fellow learners,
+              I&apos;m open to connecting with fellow learners,
               collaborators, and people working on interesting ideas.
             </p>
 
-            <a href="mailto:YOUR_EMAIL@example.com">
-              <Mail /> YOUR_EMAIL@example.com
+            <a href={`mailto:${EMAIL}`}>
+              <Mail /> {EMAIL}
             </a>
 
-            <a
-              href="https://github.com/Ritiksha24"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={GITHUB} target="_blank" rel="noreferrer">
               <Github /> GitHub profile
             </a>
 
-            <a
-              href="https://linkedin.com/"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={LINKEDIN} target="_blank" rel="noreferrer">
               <Linkedin /> LinkedIn profile
             </a>
           </div>
@@ -616,8 +565,6 @@ export default function Home() {
           </form>
         </div>
       </section>
-
-      {/* FOOTER */}
 
       <footer className="footer">
         <a className="logo" href="#home">
